@@ -2,54 +2,6 @@
   "_help": "Hand-curated outside events. Add one object per event. Times are local Eastern. Use \"allDay\": true and a date-only \"start\" (YYYY-MM-DD) for all-day events. category: area | benefits | community. Post and Auxiliary events belong in data/events-post.json, not here. Always include the organizer's page in \"url\" so members can confirm details.",
   "events": [
     {
-      "title": "Discovering the Frank Brothers: Men of Color Soldiers of Independence",
-      "start": "2026-11-18T19:00",
-      "end": "2026-11-18T20:00",
-      "location": "Johnston Historical Society, 101 Putnam Pike, Johnston, RI 02919",
-      "category": "area",
-      "description": "Dr. Shirly Greene speaks on the Frank Brothers, free-born men of color who fought alongside colonists in the Revolutionary War. Part of the RI250 commemorative programme.",
-      "url": "https://rhodeisland250.org/event/discovering-the-frank-brothers-men-of-color-soldiers-of-independence/",
-      "source": "Johnston Historical Society / RI250"
-    },
-    {
-      "title": "Breakfast & Toy Drive for the Sgt. Brian St. Germain Foundation and Toys for Tots",
-      "start": "2026-11-21T08:00",
-      "location": "West Warwick Elks, 60 Clyde Street, West Warwick, RI 02893",
-      "category": "community",
-      "description": "Holiday breakfast with Santa and raffles benefiting the Sergeant Brian St. Germain Foundation and the U.S. Marine Corps Reserve Toys for Tots program. $10 per person; children under 5 free. Buy tickets or donate through the Foundation's PayPal link. Bring a new, unwrapped toy for the Toys for Tots bin (optional).",
-      "source": "Sgt. Brian St. Germain Foundation (event flyer)",
-      "url": "https://paypal.me/sgtstgermainfound"
-    },
-    {
-      "title": "2nd Annual Connecticut Colored Regiments Memorial Walk",
-      "start": "2026-11-21T09:00",
-      "end": "2026-11-21T12:00",
-      "location": "Connecticut's Old State House, 800 Main St, Hartford, CT 06103",
-      "category": "area",
-      "description": "Marks the 161st anniversary of the 29th and 30th Connecticut Colored Regiments' return to Hartford in November 1865, after helping take Richmond. Opening ceremonies at 9:00 a.m.; the walk starts at 9:30 a.m. and follows the soldiers' parade route through downtown Hartford, starting and ending at the Old State House: 3.1 miles, with an optional one-mile route, and a live audio tour on your phone (bring headphones). Free. Hosted by the Alex Breanne Corporation with Connecticut's Old State House; register through SimpleTix.",
-      "url": "https://www.simpletix.com/e/2nd-annual-connecticut-colored-regiments-m-tickets-288753",
-      "source": "SimpleTix (Alex Breanne Corporation)"
-    },
-    {
-      "title": "Varnum Armory Museum Free Open House",
-      "start": "2026-11-22T11:00",
-      "end": "2026-11-22T15:00",
-      "location": "Varnum Armory Museum, 6 Main Street, East Greenwich, RI 02818",
-      "category": "area",
-      "description": "Free open house at the Varnum Continentals' Armory Museum; no reservation needed.",
-      "url": "https://varnumcontinentals.org/armory-museum/tours/",
-      "source": "Varnum Continentals / Armory Museum"
-    },
-    {
-      "title": "Charity Bingo Fundraiser (VFW Post 449)",
-      "start": "2026-11-22T16:00",
-      "location": "VFW Post 449, 197 Providence Street, West Warwick, RI",
-      "category": "community",
-      "description": "Charity bingo night at VFW Post 449. Doors open at 4:00 p.m.; bingo starts at 5:00 p.m. $40 per person. Raffles, plus $500 and $1,000 jackpots. For details call George Russell at (401) 206-9829.",
-      "url": "https://beige-clownfish-tdkf.squarespace.com/events",
-      "source": "VFW Post 449 (event flyer)"
-    },
-    {
       "title": "Fez-tival of Trees",
       "start": "2026-11-28",
       "end": "2026-11-29",
@@ -64,7 +16,7 @@
       "title": "Women Veterans Coffee Social",
       "start": "2026-12-01T10:00",
       "end": "2026-12-01T11:00",
-      "location": "Café Namaste, 425 W Shore Rd, Warwick, RI 02889",
+      "location": "Caf\u00e9 Namaste, 425 W Shore Rd, Warwick, RI 02889",
       "category": "benefits",
       "description": "Monthly coffee social for women veterans hosted by the RI Office of Veterans Services, to connect and build community.",
       "url": "https://vets.ri.gov/events/women-veterans-coffee-social",
@@ -121,7 +73,7 @@
       "source": "VFW Post 449"
     },
     {
-      "title": "Wreaths Across America Day — Rhode Island Veterans Memorial Cemetery",
+      "title": "Wreaths Across America Day \u2014 Rhode Island Veterans Memorial Cemetery",
       "start": "2026-12-19T12:00",
       "location": "Rhode Island Veterans Memorial Cemetery, 301 S County Trail, Exeter, RI",
       "category": "area",
@@ -133,7 +85,7 @@
       "title": "Women Veterans Coffee Social",
       "start": "2027-01-05T10:00",
       "end": "2027-01-05T11:00",
-      "location": "Café Namaste, 425 W Shore Rd, Warwick, RI 02889",
+      "location": "Caf\u00e9 Namaste, 425 W Shore Rd, Warwick, RI 02889",
       "category": "benefits",
       "description": "Monthly coffee social for women veterans hosted by the RI Office of Veterans Services, to connect and build community.",
       "url": "https://vets.ri.gov/events/women-veterans-coffee-social",
@@ -152,7 +104,7 @@
       "title": "Women Veterans Coffee Social",
       "start": "2027-02-02T10:00",
       "end": "2027-02-02T11:00",
-      "location": "Café Namaste, 425 W Shore Rd, Warwick, RI 02889",
+      "location": "Caf\u00e9 Namaste, 425 W Shore Rd, Warwick, RI 02889",
       "category": "benefits",
       "description": "Monthly coffee social for women veterans hosted by the RI Office of Veterans Services, to connect and build community.",
       "url": "https://vets.ri.gov/events/women-veterans-coffee-social",
@@ -172,7 +124,7 @@
       "title": "Women Veterans Coffee Social",
       "start": "2027-03-02T10:00",
       "end": "2027-03-02T11:00",
-      "location": "Café Namaste, 425 W Shore Rd, Warwick, RI 02889",
+      "location": "Caf\u00e9 Namaste, 425 W Shore Rd, Warwick, RI 02889",
       "category": "benefits",
       "description": "Monthly coffee social for women veterans hosted by the RI Office of Veterans Services, to connect and build community.",
       "url": "https://vets.ri.gov/events/women-veterans-coffee-social",
@@ -192,7 +144,7 @@
       "title": "Women Veterans Coffee Social",
       "start": "2027-04-06T10:00",
       "end": "2027-04-06T11:00",
-      "location": "Café Namaste, 425 W Shore Rd, Warwick, RI 02889",
+      "location": "Caf\u00e9 Namaste, 425 W Shore Rd, Warwick, RI 02889",
       "category": "benefits",
       "description": "Monthly coffee social for women veterans hosted by the RI Office of Veterans Services, to connect and build community.",
       "url": "https://vets.ri.gov/events/women-veterans-coffee-social",
