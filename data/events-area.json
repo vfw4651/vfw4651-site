@@ -2,16 +2,6 @@
   "_help": "Hand-curated outside events. Add one object per event. Times are local Eastern. Use \"allDay\": true and a date-only \"start\" (YYYY-MM-DD) for all-day events. category: area | benefits | community. Post and Auxiliary events belong in data/events-post.json, not here. Always include the organizer's page in \"url\" so members can confirm details.",
   "events": [
     {
-      "title": "Colonial Yuletide and General Varnum's Birthday Salute",
-      "start": "2026-12-08",
-      "allDay": true,
-      "location": "James Mitchell Varnum House Museum, East Greenwich, RI",
-      "category": "area",
-      "description": "Holiday open house and birthday salute for General James Mitchell Varnum at the Varnum House Museum, hosted by the Varnum Continentals. Contact the Varnum Continentals (401-884-1776) to confirm hours.",
-      "url": "https://varnumcontinentals.org/december-8-colonial-yuletide-and-general-varnums-birthday-salute-at-james-mitchell-varnum-house-museum-east-greenwich/",
-      "source": "Varnum Continentals"
-    },
-    {
       "title": "Call to Arms: The Making of an Exhibit at the Museum of the Army, with Paul Morando",
       "start": "2026-12-10T18:00",
       "end": "2026-12-10T19:00",
@@ -42,7 +32,7 @@
       "source": "VFW Post 449"
     },
     {
-      "title": "Wreaths Across America Day — Rhode Island Veterans Memorial Cemetery",
+      "title": "Wreaths Across America Day \u2014 Rhode Island Veterans Memorial Cemetery",
       "start": "2026-12-19T12:00",
       "location": "Rhode Island Veterans Memorial Cemetery, 301 S County Trail, Exeter, RI",
       "category": "area",
@@ -54,7 +44,7 @@
       "title": "Women Veterans Coffee Social",
       "start": "2027-01-05T10:00",
       "end": "2027-01-05T11:00",
-      "location": "Café Namaste, 425 W Shore Rd, Warwick, RI 02889",
+      "location": "Caf\u00e9 Namaste, 425 W Shore Rd, Warwick, RI 02889",
       "category": "benefits",
       "description": "Monthly coffee social for women veterans hosted by the RI Office of Veterans Services, to connect and build community.",
       "url": "https://vets.ri.gov/events/women-veterans-coffee-social",
@@ -73,7 +63,7 @@
       "title": "Women Veterans Coffee Social",
       "start": "2027-02-02T10:00",
       "end": "2027-02-02T11:00",
-      "location": "Café Namaste, 425 W Shore Rd, Warwick, RI 02889",
+      "location": "Caf\u00e9 Namaste, 425 W Shore Rd, Warwick, RI 02889",
       "category": "benefits",
       "description": "Monthly coffee social for women veterans hosted by the RI Office of Veterans Services, to connect and build community.",
       "url": "https://vets.ri.gov/events/women-veterans-coffee-social",
@@ -93,7 +83,7 @@
       "title": "Women Veterans Coffee Social",
       "start": "2027-03-02T10:00",
       "end": "2027-03-02T11:00",
-      "location": "Café Namaste, 425 W Shore Rd, Warwick, RI 02889",
+      "location": "Caf\u00e9 Namaste, 425 W Shore Rd, Warwick, RI 02889",
       "category": "benefits",
       "description": "Monthly coffee social for women veterans hosted by the RI Office of Veterans Services, to connect and build community.",
       "url": "https://vets.ri.gov/events/women-veterans-coffee-social",
@@ -113,7 +103,7 @@
       "title": "Women Veterans Coffee Social",
       "start": "2027-04-06T10:00",
       "end": "2027-04-06T11:00",
-      "location": "Café Namaste, 425 W Shore Rd, Warwick, RI 02889",
+      "location": "Caf\u00e9 Namaste, 425 W Shore Rd, Warwick, RI 02889",
       "category": "benefits",
       "description": "Monthly coffee social for women veterans hosted by the RI Office of Veterans Services, to connect and build community.",
       "url": "https://vets.ri.gov/events/women-veterans-coffee-social",
