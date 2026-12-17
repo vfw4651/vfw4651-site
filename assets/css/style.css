@@ -501,16 +501,6 @@ footer .legal { border-top: 1px solid rgba(255,255,255,.15); margin-top: 2rem; p
 .today-head h2 span { display: block; }
 .today-head h2 span + span { color: var(--gold); }
 .today-lede { max-width: 62ch; font-size: 1.1rem; color: #d3dbe8; }
-.rack { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 1.6rem 0 .4rem; }
-.rack .ribbon { width: 5.2rem; }
-.rack .arrow { color: var(--gold); font-family: var(--head); letter-spacing: .1em; font-size: .95rem; margin: 0 .35rem; }
-.rack-cap { font-size: .88rem; color: #9fb0c8; margin: 0 0 2rem; }
-.today-people { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 0 0 2.25rem; padding: 0; list-style: none; }
-.today-people li { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: var(--radius); padding: 1rem 1.1rem; }
-.today-people b { display: block; color: #fff; font-family: var(--head); text-transform: uppercase; letter-spacing: .03em; font-size: 1.25rem; }
-.today-people .role { display: block; color: var(--gold); font-size: .9rem; margin-bottom: .55rem; }
-.today-people .svc { display: block; font-size: .92rem; color: #c3cedd; margin-top: .45rem; }
-.today-people .ribbon { width: 4.4rem; margin-right: .3rem; }
 .invite { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: center; background: #fff; color: var(--ink, #1c2433); border-radius: var(--radius);
   padding: 2rem 2.2rem; border-top: 6px solid var(--red); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
 .invite h3 { color: var(--navy); font-size: clamp(1.7rem, 3.4vw, 2.4rem); margin-bottom: .6rem; }
@@ -519,5 +509,19 @@ footer .legal { border-top: 1px solid rgba(255,255,255,.15); margin-top: 2rem; p
 .invite .btns { display: flex; flex-direction: column; gap: .7rem; }
 .invite .btns .btn { text-align: center; }
 .invite .first-year { font-family: var(--head); text-transform: uppercase; letter-spacing: .06em; color: var(--red); font-size: 1.05rem; margin-bottom: .3rem; }
-@media (max-width: 760px) { .today-people { grid-template-columns: 1fr 1fr; gap: .7rem; } .today-people li { padding: .8rem; } .today-people b { font-size: 1.05rem; } .today-people .ribbon { width: 3.6rem; } .invite { grid-template-columns: 1fr; padding: 1.5rem; } .rack .ribbon { width: 4.2rem; } .rack .arrow { display: none; } }
+@media (max-width: 760px) { .invite { grid-template-columns: 1fr; padding: 1.5rem; } }
 @media print { .today { background: none; color: #000; } .today h2, .today h3 { color: #000; } }
+
+/* The Post's ribbon rack: worn in rows of three, the short row on top and centered,
+   highest precedence first (WWII Victory, Korean Service, Vietnam Service, Afghanistan Campaign, Iraq Campaign). */
+.today-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2.5rem; align-items: center; margin-bottom: 2.5rem; }
+.post-rack { margin: 0; text-align: center; }
+.rack-plaque { display: inline-flex; flex-direction: column; align-items: center; gap: 3px; padding: 1.6rem 1.8rem;
+  background: linear-gradient(160deg, #1b3a63, #0c2747 60%, #08203d); border: 1px solid rgba(201,162,74,.55); border-radius: 6px;
+  box-shadow: 0 14px 34px rgba(0,0,0,.35), inset 0 0 0 4px rgba(201,162,74,.12); }
+.rack-row { display: flex; gap: 3px; }
+.rack-plaque .ribbon { width: clamp(5.5rem, 10vw, 8.25rem); border-radius: 1px; box-shadow: 0 1px 2px rgba(0,0,0,.45); }
+.post-rack figcaption { max-width: 34ch; margin: 1rem auto 0; font-size: .92rem; color: #b8c5d8; }
+.post-rack figcaption strong { color: var(--gold); }
+@media (max-width: 860px) { .today-grid { grid-template-columns: 1fr; gap: 1.75rem; } }
+@media (max-width: 420px) { .rack-plaque { padding: 1.1rem 1rem; } .rack-plaque .ribbon { width: 5rem; } }
