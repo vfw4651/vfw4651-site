@@ -456,9 +456,16 @@ footer .legal { border-top: 1px solid rgba(255,255,255,.15); margin-top: 2rem; p
    WWII Victory Medal: 3/8 double rainbow, 1/32 white, 9/16 red, 1/32 white, 3/8 double rainbow.
    Korean Service Medal: 1/32 white, 19/32 bluebird, 1/8 white, 19/32 bluebird, 1/32 white.
    Vietnam Service Medal: 1/8 green, 5/16 yellow, 1/16 red, 5/32 yellow, 1/16 red, 5/32 yellow, 1/16 red, 5/16 yellow, 1/8 green. */
-.rib-ww2 { --rib: linear-gradient(90deg, #3657a8 0.000%, #3f9a4e 4.545%, #f1cd3e 9.091%, #c4302b 13.636%, #f1cd3e 18.182%, #3f9a4e 22.727%, #3657a8 27.273%, #fbfaf5 27.273% 29.545%, #b3222c 29.545% 70.455%, #fbfaf5 70.455% 72.727%, #3657a8 72.727%, #3f9a4e 77.273%, #f1cd3e 81.818%, #c4302b 86.364%, #f1cd3e 90.909%, #3f9a4e 95.455%, #3657a8 100.000%); }
-.rib-korea { --rib: linear-gradient(90deg, #fbfaf5 0.000% 2.273%, #4a8fd4 2.273% 45.455%, #fbfaf5 45.455% 54.545%, #4a8fd4 54.545% 97.727%, #fbfaf5 97.727% 100.000%); }
-.rib-vietnam { --rib: linear-gradient(90deg, #2f6a3c 0.000% 9.091%, #f4c430 9.091% 31.818%, #bf2a30 31.818% 36.364%, #f4c430 36.364% 47.727%, #bf2a30 47.727% 52.273%, #f4c430 52.273% 63.636%, #bf2a30 63.636% 68.182%, #f4c430 68.182% 90.909%, #2f6a3c 90.909% 100.000%); }
+:root {
+  --rib-ww2: linear-gradient(90deg, #3657a8 0.000%, #3f9a4e 4.545%, #f1cd3e 9.091%, #c4302b 13.636%, #f1cd3e 18.182%, #3f9a4e 22.727%, #3657a8 27.273%, #fbfaf5 27.273% 29.545%, #b3222c 29.545% 70.455%, #fbfaf5 70.455% 72.727%, #3657a8 72.727%, #3f9a4e 77.273%, #f1cd3e 81.818%, #c4302b 86.364%, #f1cd3e 90.909%, #3f9a4e 95.455%, #3657a8 100.000%);
+  --rib-korea: linear-gradient(90deg, #fbfaf5 0.000% 2.273%, #4a8fd4 2.273% 45.455%, #fbfaf5 45.455% 54.545%, #4a8fd4 54.545% 97.727%, #fbfaf5 97.727% 100.000%);
+  --rib-vietnam: linear-gradient(90deg, #2f6a3c 0.000% 9.091%, #f4c430 9.091% 31.818%, #bf2a30 31.818% 36.364%, #f4c430 36.364% 47.727%, #bf2a30 47.727% 52.273%, #f4c430 52.273% 63.636%, #bf2a30 63.636% 68.182%, #f4c430 68.182% 90.909%, #2f6a3c 90.909% 100.000%);
+  --rib-iraq: linear-gradient(90deg, #c8102e 0.000% 11.364%, #fbfaf5 11.364% 15.909%, #2c7a3a 15.909% 18.182%, #fbfaf5 18.182% 22.727%, #1a1a1a 22.727% 34.091%, #c9b37e 34.091% 65.909%, #1a1a1a 65.909% 77.273%, #fbfaf5 77.273% 81.818%, #2c7a3a 81.818% 84.091%, #fbfaf5 84.091% 88.636%, #c8102e 88.636% 100.000%);
+  --rib-afghanistan: linear-gradient(90deg, #64a70b 0.000% 5.714%, #ba0c2f 5.714% 19.429%, #111111 19.429% 28.571%, #fbfaf5 28.571% 44.286%, #ba0c2f 44.286% 46.571%, #fbfaf5 46.571% 48.857%, #012169 48.857% 51.143%, #fbfaf5 51.143% 53.429%, #ba0c2f 53.429% 55.714%, #fbfaf5 55.714% 71.429%, #111111 71.429% 80.571%, #ba0c2f 80.571% 94.286%, #64a70b 94.286% 100.000%);
+}
+.rib-ww2 { --rib: var(--rib-ww2); }
+.rib-korea { --rib: var(--rib-korea); }
+.rib-vietnam { --rib: var(--rib-vietnam); }
 /* A ribbon bar at true proportions (1 3/8 x 3/8 in.), with a soft moire sheen. */
 .ribbon { display: inline-block; width: 7.5rem; aspect-ratio: 44 / 12; border-radius: 2px; vertical-align: middle;
   background: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,0) 45%, rgba(0,0,0,.12)), var(--rib);
@@ -476,3 +483,41 @@ footer .legal { border-top: 1px solid rgba(255,255,255,.15); margin-top: 2rem; p
 .era .cm::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 7px; border-radius: var(--radius) var(--radius) 0 0; background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.14)), var(--rib); box-shadow: inset 0 0 0 1px rgba(0,0,0,.1); }
 @media (max-width: 600px) { .era::before { width: 100%; height: 8rem; opacity: .16; } .ribbon { width: 6rem; } }
 @media print { .era::before { display: none; } }
+
+/* Iraq Campaign Medal (32 CFR 578.30): 5/32 scarlet, 1/16 white, 1/32 green, 1/16 white, 5/32 black, 7/16 chamois, then mirrored.
+   Afghanistan Campaign Medal: green, scarlet, black, white, then red/white/blue/white/red pinstripes at the center, mirrored
+   (order per AFPC and the Coast Guard streamer list; proportions from the public-domain drawing of the official design). */
+.rib-iraq { --rib: var(--rib-iraq); }
+.rib-afghanistan { --rib: var(--rib-afghanistan); }
+
+/* The Post today: navy, an introduction and an invitation. */
+.today { background: var(--navy); color: #e6ebf3; position: relative; overflow: hidden; }
+.today h2, .today h3 { color: #fff; }
+.today .kicker { color: var(--gold); }
+.today::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 8px; opacity: .9;
+  background: var(--rib-iraq) left / 50% 100% no-repeat, var(--rib-afghanistan) right / 50% 100% no-repeat; }
+.today .wrap { position: relative; }
+.today-head h2 { font-size: clamp(2.2rem, 5.2vw, 3.6rem); line-height: 1.02; margin: .3rem 0 1rem; }
+.today-head h2 span { display: block; }
+.today-head h2 span + span { color: var(--gold); }
+.today-lede { max-width: 62ch; font-size: 1.1rem; color: #d3dbe8; }
+.rack { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 1.6rem 0 .4rem; }
+.rack .ribbon { width: 5.2rem; }
+.rack .arrow { color: var(--gold); font-family: var(--head); letter-spacing: .1em; font-size: .95rem; margin: 0 .35rem; }
+.rack-cap { font-size: .88rem; color: #9fb0c8; margin: 0 0 2rem; }
+.today-people { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 0 0 2.25rem; padding: 0; list-style: none; }
+.today-people li { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: var(--radius); padding: 1rem 1.1rem; }
+.today-people b { display: block; color: #fff; font-family: var(--head); text-transform: uppercase; letter-spacing: .03em; font-size: 1.25rem; }
+.today-people .role { display: block; color: var(--gold); font-size: .9rem; margin-bottom: .55rem; }
+.today-people .svc { display: block; font-size: .92rem; color: #c3cedd; margin-top: .45rem; }
+.today-people .ribbon { width: 4.4rem; margin-right: .3rem; }
+.invite { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: center; background: #fff; color: var(--ink, #1c2433); border-radius: var(--radius);
+  padding: 2rem 2.2rem; border-top: 6px solid var(--red); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.invite h3 { color: var(--navy); font-size: clamp(1.7rem, 3.4vw, 2.4rem); margin-bottom: .6rem; }
+.invite p { margin: 0 0 .8rem; }
+.invite .note { color: var(--muted); font-size: .95rem; }
+.invite .btns { display: flex; flex-direction: column; gap: .7rem; }
+.invite .btns .btn { text-align: center; }
+.invite .first-year { font-family: var(--head); text-transform: uppercase; letter-spacing: .06em; color: var(--red); font-size: 1.05rem; margin-bottom: .3rem; }
+@media (max-width: 760px) { .today-people { grid-template-columns: 1fr 1fr; gap: .7rem; } .today-people li { padding: .8rem; } .today-people b { font-size: 1.05rem; } .today-people .ribbon { width: 3.6rem; } .invite { grid-template-columns: 1fr; padding: 1.5rem; } .rack .ribbon { width: 4.2rem; } .rack .arrow { display: none; } }
+@media print { .today { background: none; color: #000; } .today h2, .today h3 { color: #000; } }
