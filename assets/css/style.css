@@ -515,13 +515,10 @@ footer .legal { border-top: 1px solid rgba(255,255,255,.15); margin-top: 2rem; p
 /* The Post's ribbon rack: worn in rows of three, the short row on top and centered,
    highest precedence first (WWII Victory, Korean Service, Vietnam Service, Afghanistan Campaign, Iraq Campaign). */
 .today-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2.5rem; align-items: center; margin-bottom: 2.5rem; }
-.post-rack { margin: 0; text-align: center; }
-.rack-plaque { display: inline-flex; flex-direction: column; align-items: center; gap: 3px; padding: 1.6rem 1.8rem;
-  background: linear-gradient(160deg, #1b3a63, #0c2747 60%, #08203d); border: 1px solid rgba(201,162,74,.55); border-radius: 6px;
-  box-shadow: 0 14px 34px rgba(0,0,0,.35), inset 0 0 0 4px rgba(201,162,74,.12); }
-.rack-row { display: flex; gap: 3px; }
-.rack-plaque .ribbon { width: clamp(5.5rem, 10vw, 8.25rem); border-radius: 1px; box-shadow: 0 1px 2px rgba(0,0,0,.45); }
-.post-rack figcaption { max-width: 34ch; margin: 1rem auto 0; font-size: .92rem; color: #b8c5d8; }
-.post-rack figcaption strong { color: var(--gold); }
+.post-rack { margin: 0; display: flex; flex-direction: column; align-items: center; }
+.rack-sign { display: block; width: min(440px, 100%); height: auto; filter: drop-shadow(0 8px 18px rgba(0,0,0,.35)); }
+.rack-ribbons { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: .6rem; filter: drop-shadow(0 3px 6px rgba(0,0,0,.45)); }
+.rack-row { display: flex; gap: 2px; }
+.rack-ribbons .ribbon { width: clamp(5rem, 8vw, 7rem); border-radius: 1px; box-shadow: none; }
 @media (max-width: 860px) { .today-grid { grid-template-columns: 1fr; gap: 1.75rem; } }
-@media (max-width: 420px) { .rack-plaque { padding: 1.1rem 1rem; } .rack-plaque .ribbon { width: 5rem; } }
+@media (max-width: 420px) { .rack-ribbons .ribbon { width: 4.6rem; } }
