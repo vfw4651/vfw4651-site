@@ -437,3 +437,18 @@ footer .legal { border-top: 1px solid rgba(255,255,255,.15); margin-top: 2rem; p
 .rulebook { border-left: 5px solid #c9a24a; }
 .rulebook h3 { margin-top: 0; }
 .officer-list { columns: 2; padding-left: 1.2rem; }
+
+/* Charter members page: one card per founder, grouped by war. */
+.cm-intro p:last-child { margin-bottom: 0; }
+.cm-intro { border-top: 5px solid var(--gold); background: #fbf8f1; }
+.cm-grid { margin-top: 1.25rem; align-items: start; }
+.cm { border-top: 4px solid var(--navy); scroll-margin-top: 5.5rem; }
+#korea .cm { border-top-color: var(--red); }
+#vietnam .cm { border-top-color: var(--gold); }
+.cm .kicker { font-size: .9rem; margin-bottom: .2rem; }
+.cm h3 { font-size: 1.6rem; margin-bottom: .1rem; }
+.cm .cm-years { font-family: var(--head); letter-spacing: .08em; color: var(--muted); margin: 0 0 .75rem; }
+.cm p.cm-how { font-size: .88rem; font-style: italic; color: var(--muted); border-top: 1px solid var(--line); padding-top: .6rem; margin: .9rem 0 0; }
+.cm-roll a { color: var(--navy); font-weight: 700; text-decoration: none; }
+.cm-roll a:hover { text-decoration: underline; }
+#ww2, #korea, #vietnam, #roll { scroll-margin-top: 5.5rem; }
