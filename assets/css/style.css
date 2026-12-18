@@ -461,6 +461,7 @@ footer .legal { border-top: 1px solid rgba(255,255,255,.15); margin-top: 2rem; p
   --rib-korea: linear-gradient(90deg, #fbfaf5 0.000% 2.273%, #4a8fd4 2.273% 45.455%, #fbfaf5 45.455% 54.545%, #4a8fd4 54.545% 97.727%, #fbfaf5 97.727% 100.000%);
   --rib-vietnam: linear-gradient(90deg, #2f6a3c 0.000% 9.091%, #f4c430 9.091% 31.818%, #bf2a30 31.818% 36.364%, #f4c430 36.364% 47.727%, #bf2a30 47.727% 52.273%, #f4c430 52.273% 63.636%, #bf2a30 63.636% 68.182%, #f4c430 68.182% 90.909%, #2f6a3c 90.909% 100.000%);
   --rib-iraq: linear-gradient(90deg, #c8102e 0.000% 11.364%, #fbfaf5 11.364% 15.909%, #2c7a3a 15.909% 18.182%, #fbfaf5 18.182% 22.727%, #1a1a1a 22.727% 34.091%, #c9b37e 34.091% 65.909%, #1a1a1a 65.909% 77.273%, #fbfaf5 77.273% 81.818%, #2c7a3a 81.818% 84.091%, #fbfaf5 84.091% 88.636%, #c8102e 88.636% 100.000%);
+  --rib-purple-heart: linear-gradient(90deg, #fbfaf5 0% 9.091%, #5b2a86 9.091% 90.909%, #fbfaf5 90.909% 100%);
   --rib-afghanistan: linear-gradient(90deg, #64a70b 0.000% 5.714%, #ba0c2f 5.714% 19.429%, #111111 19.429% 28.571%, #fbfaf5 28.571% 44.286%, #ba0c2f 44.286% 46.571%, #fbfaf5 46.571% 48.857%, #012169 48.857% 51.143%, #fbfaf5 51.143% 53.429%, #ba0c2f 53.429% 55.714%, #fbfaf5 55.714% 71.429%, #111111 71.429% 80.571%, #ba0c2f 80.571% 94.286%, #64a70b 94.286% 100.000%);
 }
 .rib-ww2 { --rib: var(--rib-ww2); }
@@ -489,6 +490,15 @@ footer .legal { border-top: 1px solid rgba(255,255,255,.15); margin-top: 2rem; p
    (order per AFPC and the Coast Guard streamer list; proportions from the public-domain drawing of the official design). */
 .rib-iraq { --rib: var(--rib-iraq); }
 .rib-afghanistan { --rib: var(--rib-afghanistan); }
+.rib-purple-heart { --rib: var(--rib-purple-heart); }
+/* Namesake cards: Purple Heart across the top, Vietnam Service Medal across the bottom. */
+.namesake, .namesake:nth-child(2) { border-top: 0; padding-top: calc(1.5rem + 6px); padding-bottom: calc(1.5rem + 6px); }
+.namesake::before, .namesake::after { content: ""; position: absolute; left: 0; right: 0; height: 8px; z-index: 2; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 45%, rgba(0,0,0,.14)), var(--rib-purple-heart); box-shadow: inset 0 0 0 1px rgba(0,0,0,.1); }
+.namesake::before { top: 0; }
+.namesake::after { bottom: 0; background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 45%, rgba(0,0,0,.14)), var(--rib-vietnam); }
+/* A second start: the Afghanistan and Iraq campaign ribbons, faded behind the section head. */
+#second-start.era::before { background: var(--rib-afghanistan) left / 50% 100% no-repeat, var(--rib-iraq) right / 50% 100% no-repeat; }
 
 /* The Post today: navy, an introduction and an invitation. */
 .today { background: var(--navy); color: #e6ebf3; position: relative; overflow: hidden; }
@@ -523,3 +533,4 @@ footer .legal { border-top: 1px solid rgba(255,255,255,.15); margin-top: 2rem; p
 @media (max-width: 860px) { .today-grid { grid-template-columns: 1fr; gap: 1.75rem; } }
 @media (max-width: 420px) { .rack-ribbons .ribbon { width: 4.6rem; } }
 .name-rack { margin: 0 0 2rem; padding: 1.75rem 1.25rem 2rem; background: var(--navy); border-radius: 10px; }
+.era-head .ribbon + .ribbon { margin-left: calc(2px - 1.1rem); }
