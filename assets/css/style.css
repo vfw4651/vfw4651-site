@@ -522,3 +522,4 @@ footer .legal { border-top: 1px solid rgba(255,255,255,.15); margin-top: 2rem; p
 .rack-ribbons .ribbon { width: clamp(5rem, 8vw, 7rem); border-radius: 1px; box-shadow: none; }
 @media (max-width: 860px) { .today-grid { grid-template-columns: 1fr; gap: 1.75rem; } }
 @media (max-width: 420px) { .rack-ribbons .ribbon { width: 4.6rem; } }
+.name-rack { margin: 0 0 2rem; padding: 1.75rem 1.25rem 2rem; background: var(--navy); border-radius: 10px; }
