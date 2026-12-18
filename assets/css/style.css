@@ -498,6 +498,7 @@ footer .legal { border-top: 1px solid rgba(255,255,255,.15); margin-top: 2rem; p
 .namesake::before { top: 0; }
 .namesake::after { bottom: 0; background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 45%, rgba(0,0,0,.14)), var(--rib-vietnam); }
 /* A second start: the Afghanistan and Iraq campaign ribbons, faded behind the section head. */
+#dedication.era::before { background: var(--rib-ww2) left / 33.34% 100% no-repeat, var(--rib-korea) center / 33.34% 100% no-repeat, var(--rib-vietnam) right / 33.34% 100% no-repeat; }
 #second-start.era::before { background: var(--rib-afghanistan) left / 50% 100% no-repeat, var(--rib-iraq) right / 50% 100% no-repeat; }
 
 /* The Post today: navy, an introduction and an invitation. */
