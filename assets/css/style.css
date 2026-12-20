@@ -558,14 +558,14 @@ footer .legal { border-top: 1px solid rgba(255,255,255,.15); margin-top: 2rem; p
 /* History, beside the name: "Since 1971 · Cranston · Rhode Island" under the sign, with two gold stars for Mack and Nelson. */
 .since { --g: #dd9a3b; text-align: center; margin: .9rem auto .8rem; color: #f3ecdc; }
 .since-row { display: flex; align-items: center; justify-content: center; gap: .8rem; color: var(--g); }
-.since-row i { flex: 0 1 4.6rem; height: 1px; background: var(--g); }
-.since-row b { font-size: 1.15rem; line-height: 1; font-weight: 400; }
+/* Stars: 1.4rem wide, centred on the figures (Jost digits stand 0.712em tall, so their middle is 0.356em above the baseline). */
+.since-star { width: 1.4rem; height: 1.331rem; fill: var(--g); margin: 0 .8rem; vertical-align: calc(.356em - .666rem); }
 .since-yr { line-height: 1; }
 .since-yr small { display: block; font-family: "Jost", var(--head); font-weight: 500; font-size: .7rem; letter-spacing: .45em; padding-left: .45em; text-transform: uppercase; color: var(--g); margin-bottom: .15rem; }
-.since-yr span { font-family: "Forum", Georgia, serif; font-size: 3rem; color: var(--g); }
+.since-yr span { font-family: "Jost", var(--head); font-weight: 500; font-size: 3rem; color: var(--g); white-space: nowrap; }
 .since-place { font-family: var(--head); font-weight: 600; font-size: .95rem; letter-spacing: .38em; padding-left: .38em; text-transform: uppercase; margin-top: .5rem; white-space: nowrap; }
 .name-rack-note { margin: 1.1rem 0 0; font-size: .9rem; font-style: italic; color: rgba(243,236,220,.72); text-align: center; }
-@media (max-width: 420px) { .since-row i { flex-basis: 2.4rem; } .since-place { font-size: .82rem; letter-spacing: .26em; padding-left: .26em; } }
+@media (max-width: 420px) { .since-place { font-size: .82rem; letter-spacing: .26em; padding-left: .26em; } }
 /* History: Mack and Nelson cards fold to the portrait, name and first three facts (main.js adds .ns-fold). */
 .ns-fold:not(.open) .facts li:nth-child(n+4) { display: none; }
 .ns-fold:not(.open) { cursor: pointer; }
