@@ -546,7 +546,7 @@ footer .legal { border-top: 1px solid rgba(255,255,255,.15); margin-top: 2rem; p
 .cm-toggle { flex: none; align-self: flex-start; margin-top: .6rem; padding: .35rem 0; background: none; border: 0; cursor: pointer;
   font-family: var(--head); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 1rem; color: var(--red); }
 .cm-toggle::after { content: " ▾"; }
-.cm-fold.open .cm-toggle::after { content: " ▴"; }
+.cm-fold.open .cm-toggle::after, .ns-fold.open .cm-toggle::after { content: " ▴"; }
 .cm-toggle:hover { text-decoration: underline; }
 .cm-fold:not(.open):not(.fits) { cursor: pointer; }
 .cm-fold.fits .cm-body { -webkit-mask-image: none; mask-image: none; }
@@ -566,3 +566,11 @@ footer .legal { border-top: 1px solid rgba(255,255,255,.15); margin-top: 2rem; p
 .since-place { font-family: var(--head); font-weight: 600; font-size: .95rem; letter-spacing: .38em; padding-left: .38em; text-transform: uppercase; margin-top: .5rem; white-space: nowrap; }
 .name-rack-note { margin: 1.1rem 0 0; font-size: .9rem; font-style: italic; color: rgba(243,236,220,.72); text-align: center; }
 @media (max-width: 420px) { .since-row i { flex-basis: 2.4rem; } .since-place { font-size: .82rem; letter-spacing: .26em; padding-left: .26em; } }
+/* History: Mack and Nelson cards fold to the portrait, name and first three facts (main.js adds .ns-fold). */
+.ns-fold:not(.open) .facts li:nth-child(n+4) { display: none; }
+.ns-fold:not(.open) { cursor: pointer; }
+.ns-fold { display: flex; flex-direction: column; }
+.ns-fold .facts { flex: 1 1 auto; }
+.ns-toggle { position: relative; z-index: 3; }
+.namesakes.ns-any-open { align-items: start; }
+@media print { .ns-fold .facts li { display: flex !important; } .ns-toggle { display: none; } }

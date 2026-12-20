@@ -205,3 +205,33 @@
   window.addEventListener("hashchange", fromHash);
   fromHash();
 })();
+
+/* History: Mack's and Nelson's cards show the portrait, name and first three facts; the rest
+   opens with a button. While both are closed they keep one height; an open card grows alone. */
+(function () {
+  const grid = document.querySelector(".namesakes");
+  if (!grid) return;
+  const cards = grid.querySelectorAll(".namesake");
+  cards.forEach((card, i) => {
+    const facts = card.querySelector(".facts");
+    if (!facts || facts.children.length <= 3) return;
+    facts.id = facts.id || "namesake-facts-" + i;
+    const name = card.querySelector("h3").textContent;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cm-toggle ns-toggle";
+    btn.setAttribute("aria-controls", facts.id);
+    btn.setAttribute("aria-expanded", "false");
+    btn.innerHTML = 'Read more<span class="sr-only"> about ' + name + "</span>";
+    card.appendChild(btn);
+    card.classList.add("ns-fold");
+    const set = open => {
+      card.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", String(open));
+      btn.firstChild.textContent = open ? "Show less" : "Read more";
+      grid.classList.toggle("ns-any-open", !!grid.querySelector(".ns-fold.open"));
+    };
+    btn.addEventListener("click", e => { e.stopPropagation(); set(!card.classList.contains("open")); });
+    card.addEventListener("click", e => { if (!card.classList.contains("open") && !e.target.closest("a")) set(true); });
+  });
+})();
