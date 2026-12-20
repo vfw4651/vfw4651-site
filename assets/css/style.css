@@ -469,8 +469,8 @@ footer .legal { border-top: 1px solid rgba(255,255,255,.15); margin-top: 2rem; p
 .rib-vietnam { --rib: var(--rib-vietnam); }
 /* A ribbon bar at true proportions (1 3/8 x 3/8 in.), with a soft moire sheen. */
 .ribbon { display: inline-block; width: 7.5rem; aspect-ratio: 44 / 12; border-radius: 2px; vertical-align: middle;
-  background: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,0) 45%, rgba(0,0,0,.12)), var(--rib);
-  box-shadow: 0 1px 2px rgba(0,0,0,.25), inset 0 0 0 1px rgba(0,0,0,.08); }
+  background: var(--rib);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
 .era-head { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; margin-bottom: .2rem; }
 .era-head .kicker { margin: 0; }
 /* The faded ribbon behind each war's section: wide, soft, fading out downward and to the left. */
@@ -481,7 +481,7 @@ footer .legal { border-top: 1px solid rgba(255,255,255,.15); margin-top: 2rem; p
   -webkit-mask-composite: source-in; mask-image: linear-gradient(180deg, #000, transparent), linear-gradient(270deg, #000 35%, transparent); mask-composite: intersect; }
 .era > .wrap { position: relative; }
 .era .cm { border-top: 0; position: relative; padding-top: calc(1.5rem + 6px); }
-.era .cm::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 7px; border-radius: var(--radius) var(--radius) 0 0; background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.14)), var(--rib); box-shadow: inset 0 0 0 1px rgba(0,0,0,.1); }
+.era .cm::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 7px; border-radius: var(--radius) var(--radius) 0 0; background: var(--rib); box-shadow: inset 0 0 0 1px rgba(0,0,0,.1); }
 @media (max-width: 600px) { .era::before { width: 100%; height: 8rem; opacity: .16; } .ribbon { width: 6rem; } }
 @media print { .era::before { display: none; } }
 
@@ -494,9 +494,9 @@ footer .legal { border-top: 1px solid rgba(255,255,255,.15); margin-top: 2rem; p
 /* Namesake cards: Purple Heart across the top, Vietnam Service Medal across the bottom. */
 .namesake, .namesake:nth-child(2) { border-top: 0; padding-top: calc(1.5rem + 6px); padding-bottom: calc(1.5rem + 6px); }
 .namesake::before, .namesake::after { content: ""; position: absolute; left: 0; right: 0; height: 8px; z-index: 2; pointer-events: none;
-  background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 45%, rgba(0,0,0,.14)), var(--rib-purple-heart); box-shadow: inset 0 0 0 1px rgba(0,0,0,.1); }
+  background: var(--rib-purple-heart); box-shadow: inset 0 0 0 1px rgba(0,0,0,.1); }
 .namesake::before { top: 0; }
-.namesake::after { bottom: 0; background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 45%, rgba(0,0,0,.14)), var(--rib-vietnam); }
+.namesake::after { bottom: 0; background: var(--rib-vietnam); }
 /* A second start: the Afghanistan and Iraq campaign ribbons, faded behind the section head. */
 #dedication.era::before { background: var(--rib-ww2) left / 33.34% 100% no-repeat, var(--rib-korea) center / 33.34% 100% no-repeat, var(--rib-vietnam) right / 33.34% 100% no-repeat; }
 #second-start.era::before { background: var(--rib-afghanistan) left / 50% 100% no-repeat, var(--rib-iraq) right / 50% 100% no-repeat; }
@@ -528,7 +528,7 @@ footer .legal { border-top: 1px solid rgba(255,255,255,.15); margin-top: 2rem; p
 .today-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2.5rem; align-items: center; margin-bottom: 2.5rem; }
 .post-rack { margin: 0; display: flex; flex-direction: column; align-items: center; }
 .rack-sign { display: block; width: min(440px, 100%); height: auto; filter: drop-shadow(0 8px 18px rgba(0,0,0,.35)); }
-.rack-ribbons { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: .6rem; filter: drop-shadow(0 3px 6px rgba(0,0,0,.45)); }
+.rack-ribbons { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: .6rem; }
 .rack-row { display: flex; gap: 2px; }
 .rack-ribbons .ribbon { width: clamp(5rem, 8vw, 7rem); border-radius: 1px; box-shadow: none; }
 @media (max-width: 860px) { .today-grid { grid-template-columns: 1fr; gap: 1.75rem; } }
