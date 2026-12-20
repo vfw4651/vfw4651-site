@@ -564,7 +564,6 @@ footer .legal { border-top: 1px solid rgba(255,255,255,.15); margin-top: 2rem; p
 .since-yr small { display: block; font-family: "Jost", var(--head); font-weight: 500; font-size: .7rem; letter-spacing: .45em; padding-left: .45em; text-transform: uppercase; color: var(--g); margin-bottom: .15rem; }
 .since-yr span { font-family: "Jost", var(--head); font-weight: 500; font-size: 3rem; color: var(--g); white-space: nowrap; }
 .since-place { font-family: var(--head); font-weight: 600; font-size: .95rem; letter-spacing: .38em; padding-left: .38em; text-transform: uppercase; margin-top: .5rem; white-space: nowrap; }
-.name-rack-note { margin: 1.1rem 0 0; font-size: .9rem; font-style: italic; color: rgba(243,236,220,.72); text-align: center; }
 @media (max-width: 420px) { .since-place { font-size: .82rem; letter-spacing: .26em; padding-left: .26em; } }
 /* History: Mack and Nelson cards fold to the portrait, name and first three facts (main.js adds .ns-fold). */
 .ns-fold:not(.open) .facts li:nth-child(n+4) { display: none; }
@@ -574,3 +573,13 @@ footer .legal { border-top: 1px solid rgba(255,255,255,.15); margin-top: 2rem; p
 .ns-toggle { position: relative; z-index: 3; }
 .namesakes.ns-any-open { align-items: start; }
 @media print { .ns-fold .facts li { display: flex !important; } .ns-toggle { display: none; } }
+
+/* Click to expand (main.js): [data-fold] hides children past the first N until opened. */
+.folded > .fold-extra { display: none; }
+.fold-toggle { display: block; margin: .2rem 0 1rem; }
+.clippings + .fold-toggle, .charter-list + .fold-toggle { margin-top: 1rem; }
+.timeline.folded > li:nth-last-child(1 of :not(.fold-extra)) { padding-bottom: .6rem; }
+.src-fold summary { cursor: pointer; font-family: var(--head); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 1rem; color: var(--red); }
+.src-fold summary:hover { text-decoration: underline; }
+.src-fold[open] summary { margin-bottom: .4rem; }
+@media print { .folded > .fold-extra { display: revert; } .fold-toggle { display: none; } .src-fold > p { display: block; } }

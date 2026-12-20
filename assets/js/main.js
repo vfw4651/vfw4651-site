@@ -235,3 +235,37 @@
     card.addEventListener("click", e => { if (!card.classList.contains("open") && !e.target.closest("a")) set(true); });
   });
 })();
+
+/* Click to expand: any element with data-fold="N" shows its first N children; the rest open
+   with a button placed after it. data-fold-more sets the button text (default "Read more"). */
+(function () {
+  document.querySelectorAll("[data-fold]").forEach((el, i) => {
+    const n = parseInt(el.dataset.fold, 10) || 1;
+    const kids = Array.from(el.children);
+    if (kids.length <= n + 1) return;
+    kids.slice(n).forEach(k => k.classList.add("fold-extra"));
+    el.id = el.id || "fold-" + i;
+    const more = el.dataset.foldMore || "Read more";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cm-toggle fold-toggle";
+    btn.setAttribute("aria-controls", el.id);
+    btn.setAttribute("aria-expanded", "false");
+    btn.textContent = more;
+    el.insertAdjacentElement("afterend", btn);
+    el.classList.add("folded");
+    const set = open => {
+      el.classList.toggle("folded", !open);
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = open ? "Show less" : more;
+      if (!open && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start" });
+    };
+    btn.addEventListener("click", () => set(el.classList.contains("folded")));
+    const fromHash = () => {
+      const t = location.hash && document.getElementById(location.hash.slice(1));
+      if (t && el.contains(t) && t.closest(".fold-extra")) { set(true); t.scrollIntoView({ block: "start" }); }
+    };
+    window.addEventListener("hashchange", fromHash);
+    fromHash();
+  });
+})();
