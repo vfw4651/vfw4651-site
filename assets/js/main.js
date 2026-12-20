@@ -155,3 +155,53 @@
     if (S.instagramFeedId && (!only || only === "instagram")) { const s = document.createElement("script"); s.type = "module"; s.src = "https://w.behold.so/widget.js"; document.head.appendChild(s); }
   });
 })();
+
+/* Charter members: each profile card shows its name, dates and the start of the story at one
+   uniform size, with a button to read the rest. Without JavaScript the cards show in full. */
+(function () {
+  const cards = document.querySelectorAll(".cm-grid .cm");
+  if (!cards.length) return;
+  cards.forEach((card, i) => {
+    const head = card.querySelector(".cm-years") || card.querySelector("h3");
+    const body = document.createElement("div");
+    body.className = "cm-body";
+    body.id = (card.id || "cm" + i) + "-more";
+    while (head.nextSibling) body.appendChild(head.nextSibling);
+    card.appendChild(body);
+    const name = card.querySelector("h3").textContent;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cm-toggle";
+    btn.setAttribute("aria-controls", body.id);
+    btn.setAttribute("aria-expanded", "false");
+    btn.innerHTML = 'Read more<span class="sr-only"> about ' + name + "</span>";
+    card.appendChild(btn);
+    card.classList.add("cm-fold");
+    btn.addEventListener("click", e => { e.stopPropagation(); setOpen(card, !card.classList.contains("open")); });
+    card.addEventListener("click", e => { if (!card.classList.contains("open") && !card.classList.contains("fits") && !e.target.closest("a")) setOpen(card, true); });
+  });
+  function fit() {
+    cards.forEach(card => {
+      if (card.classList.contains("open")) return;
+      const b = card.querySelector(".cm-body");
+      card.classList.remove("fits");
+      card.classList.toggle("fits", b.scrollHeight <= b.clientHeight + 2);
+    });
+  }
+  fit();
+  window.addEventListener("resize", fit);
+  if (document.fonts) document.fonts.ready.then(fit);
+  function setOpen(card, open) {
+    card.classList.toggle("open", open);
+    const btn = card.querySelector(".cm-toggle");
+    btn.setAttribute("aria-expanded", String(open));
+    btn.firstChild.textContent = open ? "Show less" : "Read more";
+    if (!open && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: "start" });
+  }
+  function fromHash() {
+    const t = location.hash && document.getElementById(location.hash.slice(1));
+    if (t && t.classList.contains("cm-fold")) { setOpen(t, true); t.scrollIntoView({ block: "start" }); }
+  }
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
+})();

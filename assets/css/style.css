@@ -536,3 +536,21 @@ footer .legal { border-top: 1px solid rgba(255,255,255,.15); margin-top: 2rem; p
 @media (max-width: 420px) { .rack-ribbons .ribbon { width: 4.6rem; } }
 .name-rack { margin: 0 0 2rem; padding: 1.75rem 1.25rem 2rem; background: var(--navy); border-radius: 10px; }
 .era-head .ribbon + .ribbon { margin-left: calc(2px - 1.1rem); }
+/* Charter members: fold each card to one size (main.js adds .cm-fold); open shows the rest. */
+.cm.cm-fold { position: relative; display: flex; flex-direction: column; height: 21rem; overflow: hidden; }
+.cm-fold .cm-body { flex: 1 1 auto; min-height: 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.cm-fold .cm-body > p:first-child { margin-top: 0; }
+.cm-fold.open { height: auto; }
+.cm-fold.open .cm-body { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+.cm-toggle { flex: none; align-self: flex-start; margin-top: .6rem; padding: .35rem 0; background: none; border: 0; cursor: pointer;
+  font-family: var(--head); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 1rem; color: var(--red); }
+.cm-toggle::after { content: " ▾"; }
+.cm-fold.open .cm-toggle::after { content: " ▴"; }
+.cm-toggle:hover { text-decoration: underline; }
+.cm-fold:not(.open):not(.fits) { cursor: pointer; }
+.cm-fold.fits .cm-body { -webkit-mask-image: none; mask-image: none; }
+.cm-fold.fits .cm-toggle { visibility: hidden; }
+.cm-toggle:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+@media print { .cm.cm-fold { height: auto; } .cm-fold .cm-body { -webkit-mask-image: none; mask-image: none; } .cm-toggle { display: none; } }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
