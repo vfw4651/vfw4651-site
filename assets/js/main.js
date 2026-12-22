@@ -142,9 +142,11 @@
       : `<div class="follow"><p>See photos and updates from the post on Instagram.</p><a class="btn navy" target="_blank" rel="noopener" href="${esc(L.instagram)}">Follow @${esc(L.instagramHandle)}</a></div>`;
     let fb;
     if (L.facebookPage) {
-      // Facebook's Page Plugin stopped showing the timeline (header only, then a blank box; seen Nov 6, 2026),
-      // so the panel is a plain link card rather than an embedded feed.
-      fb = `<div class="follow"><p>Announcements, event photos and news from the Post.</p><a class="btn navy" target="_blank" rel="noopener" href="${esc(L.facebookPage)}">Follow our Facebook Page</a></div>` +
+      // Live timeline from Facebook's Page Plugin. It went blank for a while in Nov 2026 and was working again,
+      // signed in or out, on Dec 22, 2026. The Follow button and group link stay below it, so the panel is
+      // still useful if the feed fails again. To go back to the plain card, delete the fb-feed div.
+      fb = `<div class="fb-feed" data-page="${esc(L.facebookPage)}"></div>
+        <div class="follow"><a class="btn navy" target="_blank" rel="noopener" href="${esc(L.facebookPage)}">Follow our Facebook Page</a></div>` +
         (FB_GROUP ? `<p class="note" style="margin:.75rem 0 0">Members and friends: join the conversation in our <a target="_blank" rel="noopener" href="${esc(FB_GROUP)}">Facebook group</a>.</p>` : "");
     } else {
       fb = `<div class="follow"><p>Join the conversation, RSVP and see announcements in our Facebook group.</p><a class="btn navy" target="_blank" rel="noopener" href="${esc(L.facebook)}">Open our Facebook group</a></div>`;
@@ -152,6 +154,19 @@
     const panels = { facebook: `<div class="panel"><header>Facebook</header><div class="body">${fb}</div></div>`,
                       instagram: `<div class="panel"><header>Instagram</header><div class="body">${ig}</div></div>` };
     soc.innerHTML = only ? (panels[only] || "") : panels.facebook + panels.instagram;
+    // The plugin draws at a fixed pixel width (180 to 500), so size it to the panel, and again if the panel changes.
+    const feed = soc.querySelector(".fb-feed");
+    if (feed) {
+      let drawn = 0, timer;
+      const draw = () => {
+        const w = Math.max(180, Math.min(500, Math.floor(feed.clientWidth)));
+        if (w === drawn) return;
+        drawn = w;
+        feed.innerHTML = `<iframe title="Latest posts from our Facebook Page" loading="lazy" width="${w}" height="560" style="width:${w}px" src="https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(feed.dataset.page)}&amp;tabs=timeline&amp;width=${w}&amp;height=560"></iframe>`;
+      };
+      draw();
+      window.addEventListener("resize", () => { clearTimeout(timer); timer = setTimeout(draw, 300); });
+    }
     if (S.instagramFeedId && (!only || only === "instagram")) { const s = document.createElement("script"); s.type = "module"; s.src = "https://w.behold.so/widget.js"; document.head.appendChild(s); }
   });
 })();
