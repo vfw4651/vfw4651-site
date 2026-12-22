@@ -269,7 +269,7 @@ footer .legal { border-top: 1px solid rgba(255,255,255,.15); margin-top: 2rem; p
 .charter-list { list-style: none; padding: 0; margin: 1.25rem 0 0; columns: 4 11.5rem; column-gap: 2rem; }
 .charter-list li { padding: .32rem 0; border-bottom: 1px solid var(--line); break-inside: avoid; color: var(--navy); }
 @media (max-width: 520px) { .charter-list { columns: 2; column-gap: 1.25rem; font-size: .92rem; } }
-#charter, #help { scroll-margin-top: 5.5rem; }
+#charter, #help, #poster { scroll-margin-top: 5.5rem; }
 
 /* Room for rent (housing.html + homepage banner) */
 .housing-banner { background: var(--gold); color: var(--navy); }
@@ -349,6 +349,10 @@ footer .legal { border-top: 1px solid rgba(255,255,255,.15); margin-top: 2rem; p
 .sign-photo { margin-top: 1.5rem; }
 .ribbon-poster { max-width: 460px; margin: 2rem auto 0; }
 .nowrap { white-space: nowrap; }
+.statement { background: var(--navy); border-top: 8px solid var(--gold); border-radius: var(--radius); padding: clamp(1.6rem, 4vw, 2.75rem); }
+.statement .kicker { color: var(--gold); }
+.statement p { color: #eaf0fa; font-size: clamp(1.15rem, 2.2vw, 1.42rem); max-width: 62ch; }
+.statement p:last-child { margin-bottom: 0; }
 .poster-call { display: table; margin-top: .8rem; }
 
 /* ---------- Survey (survey.html, unlisted) ---------- */
