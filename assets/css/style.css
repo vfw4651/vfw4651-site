@@ -606,8 +606,8 @@ footer .legal { border-top: 1px solid rgba(255,255,255,.15); margin-top: 2rem; p
 .belong em { font-style: normal; color: #a07c2c; }
 .belong-list { list-style: none; margin: 1.75rem 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.4rem .7rem; }
 .belong-list li { margin: 0; font-size: .86rem; line-height: 1.2; color: var(--ink); text-wrap: balance; }
-.belong-list .art { display: flex; align-items: center; justify-content: center; height: 2.6rem; margin-bottom: .4rem; }
-.belong-list .art img, .belong-list .ribbon { width: min(100%, 6.2rem); height: auto; border-radius: 0; box-shadow: none; outline: 1px solid rgba(0,0,0,.12); outline-offset: -1px; }
-.belong-list .art .badge { outline: 0; width: auto; max-width: 100%; max-height: 2.6rem; }
+.belong-list .art { display: flex; align-items: center; justify-content: center; height: 3rem; margin-bottom: .45rem; }
+.belong-list .art img { width: min(100%, 6.2rem); height: auto; border-radius: 0; box-shadow: none; outline: 1px solid rgba(0,0,0,.12); outline-offset: -1px; }
+.belong-list .art .badge { outline: 0; width: auto; max-width: 100%; max-height: 3rem; }
 .belong-note { margin: 1.1rem auto 0; max-width: 56ch; font-size: .98rem; }
 @media (max-width: 700px) { .belong-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
