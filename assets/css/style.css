@@ -603,7 +603,7 @@ footer .legal { border-top: 1px solid rgba(255,255,255,.15); margin-top: 2rem; p
 .belong-pair .ribbon-poster { margin-top: 0; }
 .belong { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.4rem, 3vw, 2.25rem) clamp(.8rem, 2.5vw, 2rem); text-align: center; }
 .belong h2, .belong-end { font-family: var(--head); font-weight: 700; text-transform: uppercase; color: var(--navy); font-size: clamp(2rem, 5.6vw, 3.4rem); line-height: 1; letter-spacing: .01em; margin: 0; }
-.belong em { font-style: normal; color: #a07c2c; }
+.belong em { font-style: normal; color: #a07c2c; white-space: nowrap; }
 .belong-list { list-style: none; margin: 1.75rem 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.4rem .7rem; }
 .belong-list li { margin: 0; font-size: .86rem; line-height: 1.2; color: var(--ink); text-wrap: balance; }
 .belong-list .art { display: flex; align-items: center; justify-content: center; height: 3rem; margin-bottom: .45rem; }
