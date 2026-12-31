@@ -142,13 +142,26 @@
     return t;
   }
 
+  // Times in the data files are Eastern clock times, and the pages show them as written wherever the visitor is.
+  // instant() gives the real moment, for calendar exports and for "is it over yet?".
+  // (Google Calendar events, id "g-", already carry the real moment.)
+  function instant(e, d) {
+    if (e.allDay || String(e.id).startsWith("g-")) return d;
+    const wall = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), d.getHours(), d.getMinutes());
+    const f = new Intl.DateTimeFormat("en-US", { timeZone: C.timezone || "America/New_York", hourCycle: "h23",
+      year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" });
+    const offset = t => { const p = {}; f.formatToParts(new Date(t)).forEach(x => { p[x.type] = +x.value; });
+      return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - t; };
+    return new Date(wall - offset(wall - offset(wall)));
+  }
+
   // "Add to calendar" helpers
   const utc = d => d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + "T" + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + pad(d.getUTCSeconds()) + "Z";
   const ymd = d => d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
   function googleAddUrl(e) {
     let dates;
     if (e.allDay) { const x = new Date(e.end.getTime() + 86400000); dates = ymd(e.start) + "/" + ymd(x); }
-    else { const end = e.end > e.start ? e.end : new Date(e.start.getTime() + 3600000); dates = utc(e.start) + "/" + utc(end); }
+    else { const end = e.end > e.start ? e.end : new Date(e.start.getTime() + 3600000); dates = utc(instant(e, e.start)) + "/" + utc(instant(e, end)); }
     const p = new URLSearchParams({ action: "TEMPLATE", text: e.title, dates, details: (e.desc ? e.desc + "\n\n" : "") + (e.url || ""), location: e.location || "" });
     return "https://calendar.google.com/calendar/render?" + p;
   }
@@ -156,7 +169,7 @@
     const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//VFW Post 4651//EN", "BEGIN:VEVENT",
       "UID:" + e.id + "@vfw4651.org", "DTSTAMP:" + utc(new Date())];
     if (e.allDay) { lines.push("DTSTART;VALUE=DATE:" + ymd(e.start), "DTEND;VALUE=DATE:" + ymd(new Date(e.end.getTime() + 86400000))); }
-    else { const end = e.end > e.start ? e.end : new Date(e.start.getTime() + 3600000); lines.push("DTSTART:" + utc(e.start), "DTEND:" + utc(end)); }
+    else { const end = e.end > e.start ? e.end : new Date(e.start.getTime() + 3600000); lines.push("DTSTART:" + utc(instant(e, e.start)), "DTEND:" + utc(instant(e, end))); }
     const t = s => String(s || "").replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
     lines.push("SUMMARY:" + t(e.title), "LOCATION:" + t(e.location), "DESCRIPTION:" + t(e.desc + (e.url ? "\n" + e.url : "")), "END:VEVENT", "END:VCALENDAR");
     return lines.join("\r\n");
@@ -181,11 +194,11 @@
       ${e.url ? `<p><a href="${esc(e.url)}" target="_blank" rel="noopener">${e.id.startsWith("g-") ? "View on Google Calendar" : e.external ? "Organizer's page" : "Tickets & details"} ↗</a>${e.source ? " <span class='meta'>(" + esc(e.source) + ")</span>" : ""}</p>` : ""}
     </details>` : "";
     li.innerHTML = `<div class="date" aria-hidden="true"><div class="m">${e.start.toLocaleDateString("en-US", { month: "short" })}</div><div class="d">${e.start.getDate()}</div><div class="w">${e.start.toLocaleDateString("en-US", { weekday: "short" })}</div></div>
-      <div><h3>${esc(e.title)}</h3><div class="meta"><span class="tag">${esc(cat.label)}</span><time datetime="${e.start.toISOString()}">${fmtDate(e.start, { weekday: "long", month: "long", day: "numeric" })}</time> · ${whenText(e)}${loc}</div></div>
+      <div><h3>${esc(e.title)}</h3><div class="meta"><span class="tag">${esc(cat.label)}</span><time datetime="${instant(e, e.start).toISOString()}">${fmtDate(e.start, { weekday: "long", month: "long", day: "numeric" })}</time> · ${whenText(e)}${loc}</div></div>
       ${opts.compact ? "" : `<div class="actions"><a class="btn outline sm" target="_blank" rel="noopener" href="${esc(googleAddUrl(e))}">+ Google</a><button class="btn outline sm" type="button" data-ics="${esc(e.id)}">.ics</button></div>`}
       ${more}`;
     return li;
   }
 
-  window.VFWEvents = { loadEvents, expandRule, eventCard, downloadIcs, googleAddUrl, esc, linkify, whenText, fmtDate, fmtTime, dayKey, CATS };
+  window.VFWEvents = { loadEvents, expandRule, eventCard, downloadIcs, googleAddUrl, instant, esc, linkify, whenText, fmtDate, fmtTime, dayKey, CATS };
 })();

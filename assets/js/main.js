@@ -95,12 +95,12 @@
     // The Post's calendar file (data/events-post.json) is the source of truth.
     const C = S.calendar || {};
     if (!S.meetingTitle || !E) return;
-    const want = S.meetingTitle.toLowerCase(), tz = C.timezone;
-    E.loadEvents(now, new Date(now.getTime() + 100 * 86400000)).then(({ events }) => {
-      const m = events.find(e => !e.external && !e.allDay && e.end >= now && e.title.toLowerCase().includes(want));
+    const want = S.meetingTitle.toLowerCase();
+    E.loadEvents(new Date(now.getTime() - 86400000), new Date(now.getTime() + 100 * 86400000)).then(({ events }) => {
+      const m = events.find(e => !e.external && !e.allDay && E.instant(e, e.end) >= now && e.title.toLowerCase().includes(want));
       if (!m) return;
-      const day = m.start.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: tz });
-      const time = m.start.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: tz }).replace(/\s?AM$/, " a.m.").replace(/\s?PM$/, " p.m.");
+      const day = m.start.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+      const time = m.start.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }).replace(/\s?AM$/, " a.m.").replace(/\s?PM$/, " p.m.");
       els.forEach(el => { el.textContent = day + ", " + time; });
     }).catch(() => {});
   })();
