@@ -601,13 +601,22 @@ footer .legal { border-top: 1px solid rgba(255,255,255,.15); margin-top: 2rem; p
 .belong-pair { display: grid; gap: 2.5rem; align-items: center; }
 @media (min-width: 960px) { .belong-pair { grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); } }
 .belong-pair .ribbon-poster { margin-top: 0; }
-.belong { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.4rem, 3vw, 2.25rem) clamp(.8rem, 2.5vw, 2rem); text-align: center; }
+.belong { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.4rem, 3vw, 2.25rem) clamp(.8rem, 2.5vw, 2rem) 0; text-align: center; overflow: hidden; }
 .belong h2, .belong-end { font-family: var(--head); font-weight: 700; text-transform: uppercase; color: var(--navy); font-size: clamp(2rem, 5.6vw, 3.4rem); line-height: 1; letter-spacing: .01em; margin: 0; }
 .belong em { font-style: normal; color: #a07c2c; white-space: nowrap; }
-.belong-list { list-style: none; margin: 1.75rem 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.4rem .7rem; }
+.belong-list { list-style: none; margin: 1.75rem 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.3rem 1rem; }
+.belong-list li { width: calc((100% - 3rem) / 4); }
+.belong-list li:first-child { margin-left: 8%; }
+.belong-list li:nth-child(3) { margin-right: 8%; }
 .belong-list li { margin: 0; font-size: .86rem; line-height: 1.2; color: var(--ink); text-wrap: balance; }
 .belong-list .art { display: flex; align-items: center; justify-content: center; height: 3rem; margin-bottom: .45rem; }
-.belong-list .art img { width: min(100%, 6.2rem); height: auto; border-radius: 0; box-shadow: none; outline: 1px solid rgba(0,0,0,.12); outline-offset: -1px; }
+.belong-list .art img { width: min(100%, 8.5rem); height: auto; border-radius: 0; box-shadow: none; outline: 1px solid rgba(0,0,0,.12); outline-offset: -1px; }
 .belong-list .art .badge { outline: 0; width: auto; max-width: 100%; max-height: 3rem; }
 .belong-note { margin: 1.1rem auto 0; max-width: 56ch; font-size: .98rem; }
-@media (max-width: 700px) { .belong-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.belong-foot { margin: 1.75rem calc(-1 * clamp(.8rem, 2.5vw, 2rem)) 0; padding: 1.75rem 1.25rem 2rem; background: var(--navy); border-top: 6px solid var(--red); }
+.belong-foot .belong-end { color: #fbfaf5; }
+.belong-foot em { color: var(--gold); }
+.belong-sign { display: block; width: min(460px, 100%); height: auto; aspect-ratio: 1000 / 486; object-fit: cover; object-position: 50% 81%; margin: 1rem auto 1.1rem; border-radius: 0; box-shadow: none; }
+.belong-dues { text-wrap: balance; margin: 0 0 1rem; color: var(--gold); font-family: var(--head); font-weight: 700; font-size: 1.6rem; line-height: 1.15; }
+.belong-foot .btns { justify-content: center; margin: 0; }
+@media (max-width: 700px) { .belong-list { gap: 1.2rem .6rem; } .belong-list li { width: calc((100% - 1.2rem) / 3); } .belong-list li:first-child, .belong-list li:nth-child(3) { margin-inline: 0; } }

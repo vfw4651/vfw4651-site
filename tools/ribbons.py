@@ -48,6 +48,7 @@ R = {
              (14, BLUEBIRD), (6, BLACK), (6, SPICE), (6, GOLDEN), (6, GREEN)],  # FR 578.25
     "nem": mirror([(8, ULTRA), (24, NVGOLD)], (24, ULTRA)),  # WC
     "mcem": mirror([(4, SCARLET), (28, MCGOLD)], (24, SCARLET)),  # WC
+    "ircm": mirror([(16, "#003da5"), (4, "#88dbdf"), (12, "#b3ab7d"), (2, "#88dbdf")], (20, "#ff9e1b")),  # WC (blue, teal, sand, orange)
     # Combat action ribbons
     "car": [(20, NAVY), (20, GOLDEN), (T, SCARLET), (T, WHITE), (T, NAVY), (20, GOLDEN), (20, SCARLET)],  # WC
     "cgcar": [(16, NAVY), (20, GOLDEN), (3, WHITE), (3, SCARLET), (4, WHITE), (3, NAVY), (3, WHITE), (20, GOLDEN), (16, SCARLET)],  # WC
